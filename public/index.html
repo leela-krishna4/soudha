@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="amber" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Soudha’26 - the technical fest of the Department of Civil Engineering, JNTU Kakinada. Innovate. Compete. Create. Conquer.">
+<meta name="keywords" content="Soudha’26, Soudha 2026, JNTUK, Civil Engineering Fest, Technical Fest, Kakinada">
+<meta property="og:title" content="Soudha’26 - Technical Fest | JNTU Kakinada">
+<meta property="og:description" content="Two days of competition, innovation and celebration. Nine flagship events and two expert workshops. One stage.">
+<meta property="og:url" content="https://www.soudha2027.com">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.soudha2027.com/assets/soudha2K27.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.soudha2027.com">
+<link rel="alternate" hreflang="en" href="https://www.soudha2027.com/?lang=en">
+<link rel="alternate" hreflang="hi" href="https://www.soudha2027.com/?lang=hi">
+<link rel="alternate" hreflang="te" href="https://www.soudha2027.com/?lang=te">
+<link rel="alternate" hreflang="es" href="https://www.soudha2027.com/?lang=es">
+<link rel="alternate" hreflang="ar" href="https://www.soudha2027.com/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://www.soudha2027.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Soudha’26",
+  "description": "Technical fest organised by the Department of Civil Engineering, JNTU Kakinada.",
+  "startDate": "2026-12-22T09:00:00+05:30",
+  "endDate": "2026-12-23T18:00:00+05:30",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "JNTUK Campus",
+    "address": { "@type": "PostalAddress", "addressLocality": "Kakinada", "addressRegion": "Andhra Pradesh", "addressCountry": "IN" }
+  },
+  "image": "https://www.soudha2027.com/assets/soudha2K27.png",
+  "organizer": { "@type": "Organization", "name": "Department of Civil Engineering, JNTU Kakinada", "url": "https://www.jntuk.edu.in" }
+}
+</script>
+<title>SOUDHA’26 - Technical Fest | JNTU Kakinada</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/soudha.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+
+<div id="preloader">
+  <div class="half top"></div>
+  <div class="half bot"></div>
+  <div class="pre-grid gridbg"></div>
+  <div class="pre-scan"></div>
+  <i class="pre-corner c-tl"></i><i class="pre-corner c-tr"></i><i class="pre-corner c-bl"></i><i class="pre-corner c-br"></i>
+  <div class="pre-line"></div>
+  <div class="core">
+    <svg id="pre-svg" viewBox="0 0 420 270" class="pre-svg" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="pdraw" d="M10 238H410"/>
+      <path class="pdraw" d="M52 238V34M76 238V34"/>
+      <path class="pdraw" d="M52 238L76 206L52 174L76 142L52 110L76 78L52 46L76 34"/>
+      <path class="pdraw" d="M76 238L52 206L76 174L52 142L76 110L52 78L76 46"/>
+      <g id="pre-jib"><path class="pdraw" d="M20 34H270M64 34V8M64 8L20 34M64 8L260 34M26 34V48H46V34"/></g>
+      <g id="pre-hook"><line x1="190" y1="34" x2="190" y2="94"/><path d="M183 94h14v9h-14z" fill="var(--accent)"/></g>
+      <g id="pre-floors"></g>
+    </svg>
+    <div id="pre-title" class="hd text-5xl md:text-6xl font-black mt-3">SOUDHA<span class="t-accent">’26</span></div>
+    <div class="pre-meta mono"><span id="pre-status">SURVEYING SITE</span><span class="pre-pct"><b id="pre-num">000</b>%</span></div>
+    <div class="pour"><i id="pre-bar"></i></div>
+    <div class="mono t-muted mt-4" style="font-size:10px;letter-spacing:.3em">JNTUK · DEPARTMENT OF CIVIL ENGINEERING</div>
+  </div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<div id="cur"></div>
+<div id="curtxt">X 0000 · Y 0000</div>
+
+<aside id="gauge" class="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-3 h-[44vh] mono text-[10px]" aria-hidden="true">
+  <span id="gauge-lvl" class="t-accent tracking-widest">LVL 00</span>
+  <div class="relative flex-1 flex items-stretch gap-1">
+    <div class="ticks"></div>
+    <div class="relative w-[2px]" style="background:var(--line)"><div id="gauge-fill" class="absolute bottom-0 left-0 w-full" style="height:0;background:var(--accent)"></div></div>
+  </div>
+  <span class="t-muted tracking-widest">ELEV</span>
+</aside>
+
+<div class="fixed bottom-4 left-4 z-[70]">
+  <div id="theme-panel" class="hidden panel corners mb-3 p-5 w-72 max-h-[78vh] overflow-y-auto pop" style="background:var(--bg2)">
+    <div class="flex items-center justify-between mb-4"><div class="mono text-[10px] tracking-[.25em] t-accent">SETTINGS</div><button id="set-reset" class="mono text-[10px] tracking-widest t-muted">RESET ALL</button></div>
+    <div class="mono text-[10px] tracking-[.2em] t-muted mb-2">PALETTE</div>
+    <div class="grid grid-cols-4 gap-2 mb-4">
+      <button data-theme-pick="amber" class="h-9 border bd-line" style="background:linear-gradient(135deg,#0e1013 50%,#ffb703 50%)" title="Safety Amber" aria-label="Safety Amber theme"></button>
+      <button data-theme-pick="blueprint" class="h-9 border bd-line" style="background:linear-gradient(135deg,#041a3a 50%,#5ce1ff 50%)" title="Blueprint" aria-label="Blueprint theme"></button>
+      <button data-theme-pick="eco" class="h-9 border bd-line" style="background:linear-gradient(135deg,#0b1410 50%,#7ee081 50%)" title="Eco Green" aria-label="Eco Green theme"></button>
+      <button data-theme-pick="paper" class="h-9 border bd-line" style="background:linear-gradient(135deg,#f2efe6 50%,#d94f04 50%)" title="Drafting Paper" aria-label="Drafting Paper theme"></button>
+    </div>
+    <label for="accent-pick" class="mono text-[10px] tracking-[.2em] t-muted block mb-2">CUSTOM ACCENT</label>
+    <input id="accent-pick" type="color" value="#ffb703" class="w-full h-9 bg-transparent border bd-line p-0 mb-5">
+    <div class="mono text-[10px] tracking-[.2em] t-muted mb-1">EXPERIENCE</div>
+    <label class="tg"><span>3D city background</span><input type="checkbox" data-set="bg"><i></i></label><label class="tg"><span>Custom cursor</span><input type="checkbox" data-set="cursor"><i></i></label><label class="tg"><span>Smooth scrolling</span><input type="checkbox" data-set="smooth"><i></i></label><label class="tg"><span>Autoplay sliders</span><input type="checkbox" data-set="auto"><i></i></label><label class="tg"><span>Reduce motion (reloads)</span><input type="checkbox" data-set="reduce"><i></i></label>
+    <div class="pt-4"><label for="set-size" class="mono text-[10px] tracking-[.2em] t-muted block mb-2">TEXT SIZE · <span id="size-val" class="t-accent">100%</span></label><input id="set-size" type="range" min="90" max="120" step="5" data-set="size"></div>
+  </div>
+  <button id="theme-btn" class="btn !p-0 h-12 w-12" aria-label="Change theme"><i class="fas fa-sliders"></i></button>
+</div>
+
+<nav id="topnav">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8 flex items-center justify-between h-20 gap-4">
+    <a href="#home" class="flex items-center gap-3 shrink-0" aria-label="Soudha’26 home">
+      <svg viewBox="0 0 64 64" class="h-11 w-11" fill="none" stroke="var(--accent)" stroke-width="3">
+        <path d="M10 44a24 24 0 1 1 44 0" stroke-linecap="round"/>
+        <path d="M18 50V30h6v20M27 50V22h6v28M36 50V32h6v18M45 50V38h5v12" stroke-width="2.5"/>
+        <path d="M8 52h48" stroke-linecap="round"/>
+      </svg>
+      <div class="leading-tight ps-3 border-s bd-line">
+        <div class="hd text-2xl font-extrabold tracking-wide">SOUDHA</div>
+        <div class="mono text-[9px] tracking-[.3em] t-accent">JNTUK · TECH FEST</div>
+      </div>
+    </a>
+    <div class="hidden xl:flex items-center gap-6">
+      <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+      <a href="#events" class="nav-link" data-i18n="nav_events">Events</a>
+      <a href="#lab" class="nav-link" data-i18n="nav_lab">Lab</a>
+      <a href="#workshops" class="nav-link" data-i18n="nav_workshops">Workshops</a>
+      <a href="#gallery" class="nav-link" data-i18n="nav_gallery">Gallery</a>
+      <a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a>
+      <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="relative">
+        <button id="lang-btn" class="flex items-center gap-2 border bd-line px-3 py-2 mono text-xs tracking-widest" aria-haspopup="true" aria-expanded="false"><i class="fas fa-globe t-accent"></i><span id="lang-code">EN</span></button>
+        <div id="lang-menu" class="hidden absolute end-0 mt-2 panel corners p-2 pop" style="background:var(--bg2)" role="menu">
+          <button class="lang-opt block w-full text-start px-3 py-2 hover:t-accent" data-lang="en" role="menuitem">English</button>
+          <button class="lang-opt block w-full text-start px-3 py-2 hover:t-accent" data-lang="hi" role="menuitem">हिन्दी</button>
+          <button class="lang-opt block w-full text-start px-3 py-2 hover:t-accent" data-lang="te" role="menuitem">తెలుగు</button>
+          <button class="lang-opt block w-full text-start px-3 py-2 hover:t-accent" data-lang="es" role="menuitem">Español</button>
+          <button class="lang-opt block w-full text-start px-3 py-2 hover:t-accent" data-lang="ar" role="menuitem">العربية</button>
+        </div>
+      </div>
+      <button class="open-register btn hidden sm:inline-flex !py-3 !px-6 text-sm" data-cursor="GO"><span data-i18n="register">Register Now</span><i class="fas fa-arrow-right rtl-flip"></i></button>
+      <button id="menu-toggle" class="xl:hidden text-2xl t-accent" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden xl:hidden border-b bd-line" style="background:var(--bg2)">
+    <div class="flex flex-col gap-4 px-6 py-5 font-medium uppercase tracking-wider text-sm">
+      <a href="#about" data-i18n="nav_about">About</a><a href="#events" data-i18n="nav_events">Events</a><a href="#lab" data-i18n="nav_lab">Lab</a>
+      <a href="#workshops" data-i18n="nav_workshops">Workshops</a><a href="#gallery" data-i18n="nav_gallery">Gallery</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="#ambassador">Campus Ambassador</a><a href="ticket.html">My ID card</a>
+      <button class="open-register btn"><span data-i18n="register">Register Now</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header id="home" class="relative min-h-screen overflow-hidden pt-32 pb-28">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 20% 40%, color-mix(in srgb, var(--bg) 75%, transparent), transparent 65%)"></div>
+  <div class="relative z-10 max-w-[1500px] mx-auto px-4 lg:px-8 grid lg:grid-cols-12 gap-10 items-center min-h-[calc(100vh-10rem)]">
+    <div class="lg:col-span-7">
+      <div class="hero-in hero-logo" id="hero-logo"><img src="assets/logo.png" alt="Soudha’26 logo" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="2.4" aria-hidden="true"><path d="M10 44a24 24 0 1 1 44 0" stroke-linecap="round"/><path d="M18 50V30h6v20M27 50V22h6v28M36 50V32h6v18M45 50V38h5v12" stroke-width="2.2"/><path d="M8 52h48" stroke-linecap="round"/></svg></div>
+      <div class="hero-in inline-flex items-center gap-3 border bd-line px-4 py-2 mono text-xs tracking-widest" style="background:var(--panel)">
+        <span class="h-2.5 w-2.5 rounded-full animate-pulse" style="background:var(--accent)"></span>
+        JNTUK <span class="t-accent">//</span> DEPARTMENT OF CIVIL ENGINEERING
+      </div>
+      <div class="hero-line mt-6" dir="ltr"><h1 id="hero-title" class="hd font-black leading-[.85]" dir="ltr">SOUDHA</h1><div id="hero-year" class="hd font-black outline leading-[.85]" dir="ltr">’26</div></div>
+      <p class="hero-in hd text-3xl md:text-4xl font-bold mt-6 tracking-wide" dir="ltr">
+        <span id="word" class="t-accent inline-block">Innovate</span><span class="t-accent">.</span>
+      </p>
+      <p class="hero-in text-lg t-muted mt-5 max-w-2xl leading-relaxed" data-i18n="hero_desc">Jawaharlal Nehru Technological University Kakinada invites the brightest engineering minds to two days of competition, innovation and celebration. Nine flagship events and two expert workshops. One stage.</p>
+      <a href="#ambassador" class="hero-in chip inline-block mt-5"><i class="fas fa-bullhorn t-accent me-2"></i>Be a Campus Ambassador <i class="fas fa-arrow-right rtl-flip ms-2"></i></a>
+      <div class="hero-in flex flex-wrap gap-4 mt-8">
+        <button class="open-register btn" data-cursor="GO"><span data-i18n="register">Register Now</span><i class="fas fa-arrow-right rtl-flip"></i></button>
+        <a href="#events" class="btn-ghost"><i class="fas fa-play rtl-flip"></i><span data-i18n="explore">Explore Events</span></a>
+      </div>
+      <div class="hero-in mt-8 flex flex-wrap gap-x-8 gap-y-3 t-muted text-[15px]">
+        <span><i class="far fa-calendar t-accent me-3"></i><span id="dates-text"></span></span>
+        <span><i class="fas fa-location-dot t-accent me-3"></i>JNTUK Campus, Kakinada, Andhra Pradesh, India</span>
+      </div>
+    </div>
+    <div class="lg:col-span-5 hero-in">
+      <div class="panel corners sign p-6 md:p-8 floaty">
+        <div class="flex items-center justify-between mono text-[11px] tracking-[.25em]">
+          <span class="t-accent" data-i18n="opens_in">FEST BEGINS IN</span>
+          <span class="flex items-center gap-2 t-muted"><i class="h-2 w-2 rounded-full animate-pulse" style="background:#3ddc84"></i>LIVE</span>
+        </div>
+        <div class="grid grid-cols-4 gap-3 text-center mt-5" dir="ltr">
+          <div class="timebox py-4"><div id="cd-days" class="hd text-5xl font-black">00</div><div class="mono text-[10px] tracking-widest t-accent mt-1" data-i18n="d">DAYS</div></div>
+          <div class="timebox py-4"><div id="cd-hours" class="hd text-5xl font-black">00</div><div class="mono text-[10px] tracking-widest t-accent mt-1" data-i18n="h">HOURS</div></div>
+          <div class="timebox py-4"><div id="cd-mins" class="hd text-5xl font-black">00</div><div class="mono text-[10px] tracking-widest t-accent mt-1" data-i18n="m">MINS</div></div>
+          <div class="timebox py-4"><div id="cd-secs" class="hd text-5xl font-black">00</div><div class="mono text-[10px] tracking-widest t-accent mt-1" data-i18n="s">SECS</div></div>
+        </div>
+        <div class="grid grid-cols-3 border bd-line mt-5 text-center">
+          <div class="py-4 border-e bd-line"><i class="fas fa-trophy t-accent text-sm"></i><div class="hd text-3xl font-extrabold"><span data-count="9">0</span></div><div class="mono text-[10px] tracking-widest t-muted" data-i18n="st_events">EVENTS</div></div>
+          <div class="py-4 border-e bd-line"><i class="fas fa-building-columns t-accent text-sm"></i><div class="hd text-3xl font-extrabold"><span data-count="30">0</span>+</div><div class="mono text-[10px] tracking-widest t-muted" data-i18n="st_colleges">COLLEGES</div></div>
+          <div class="py-4"><i class="fas fa-users t-accent text-sm"></i><div class="hd text-3xl font-extrabold"><span data-count="300">0</span>+</div><div class="mono text-[10px] tracking-widest t-muted" data-i18n="st_part">PARTICIPANTS</div></div>
+        </div>
+        <div class="mt-5 border bd-line py-3 text-center" style="background:color-mix(in srgb, var(--accent) 10%, transparent)">
+          <div class="mono text-[10px] tracking-[.25em] t-accent"><i class="far fa-calendar-check me-2"></i><span data-i18n="deadline">REGISTRATION DEADLINE</span></div>
+          <div id="deadline-long" class="hd text-2xl font-bold mt-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 mono text-[10px] tracking-[.3em] t-muted flex flex-col items-center gap-2 text-center">
+    <span>CLICK THE CITY · MOVE TO RAISE IT</span>
+    <i class="fas fa-chevron-down t-accent animate-bounce"></i>
+  </div>
+</header>
+
+<div class="tape"></div>
+
+<section id="about" class="spot veil py-28 md:py-40 overflow-hidden">
+  <div class="relative max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="mb-16">
+      <p class="kicker mb-3">// 01</p>
+      <h2 class="h2 max-w-4xl" data-i18n="about_h">Where structures meet ambition</h2>
+    </div>
+    <div class="grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7">
+        <p class="scrub text-lg md:text-2xl leading-relaxed font-medium" id="scrub-p">SOUDHA’26 is the technical fest of the Department of Civil Engineering at JNTU Kakinada. Two days where sharp minds build, test and compete, with workshops led by experts, talks from industry leaders and a stage built for ideas that hold up under load.</p>
+        <div class="logo-box panel corners reveal"><img src="assets/logo.png" alt="Soudha’26 logo" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><svg viewBox="0 0 64 64" fill="none" stroke="var(--accent)" stroke-width="2.4" aria-hidden="true"><path d="M10 44a24 24 0 1 1 44 0" stroke-linecap="round"/><path d="M18 50V30h6v20M27 50V22h6v28M36 50V32h6v18M45 50V38h5v12" stroke-width="2.2"/><path d="M8 52h48" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-5">
+        <div class="panel tilt p-6 reveal" data-tilt><i class="fas fa-trophy text-3xl t-accent"></i><h4 class="hd text-2xl font-bold mt-4 mb-1">Competitions</h4><p class="text-sm t-muted">Contests built to test real skill.</p></div>
+        <div class="panel tilt p-6 reveal" data-tilt><i class="fas fa-helmet-safety text-3xl t-accent"></i><h4 class="hd text-2xl font-bold mt-4 mb-1">Workshops</h4><p class="text-sm t-muted">Hands-on sessions with experts.</p></div>
+        <div class="panel tilt p-6 reveal" data-tilt><i class="fas fa-comments text-3xl t-accent"></i><h4 class="hd text-2xl font-bold mt-4 mb-1">Expert Talks</h4><p class="text-sm t-muted">Conversations on industry trends.</p></div>
+        <div class="panel tilt p-6 reveal" data-tilt><i class="fas fa-handshake text-3xl t-accent"></i><h4 class="hd text-2xl font-bold mt-4 mb-1">Networking</h4><p class="text-sm t-muted">Meet peers and professionals.</p></div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-24">
+      <div class="text-center" data-speed=".25"><div class="hd text-[6rem] md:text-[9rem] font-black outline leading-none"><span data-count="2">0</span></div><div class="mono text-xs tracking-[.3em] t-muted">DAYS</div></div>
+      <div class="text-center" data-speed=".5"><div class="hd text-[6rem] md:text-[9rem] font-black outline leading-none"><span data-count="9">0</span></div><div class="mono text-xs tracking-[.3em] t-muted" data-i18n="st_events">EVENTS</div></div>
+      <div class="text-center" data-speed=".3"><div class="hd text-[6rem] md:text-[9rem] font-black outline leading-none"><span data-count="2">0</span></div><div class="mono text-xs tracking-[.3em] t-muted">WORKSHOPS</div></div>
+      <div class="text-center" data-speed=".6"><div class="hd text-[6rem] md:text-[9rem] font-black outline leading-none"><span data-count="300">0</span>+</div><div class="mono text-xs tracking-[.3em] t-muted" data-i18n="st_part">PARTICIPANTS</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="veil py-24 md:py-32 overflow-hidden">
+  <div class="max-w-[1500px] w-full mx-auto px-4 lg:px-8 mb-10 flex items-end justify-between gap-6 flex-wrap">
+    <div><p class="kicker mb-3">// 02</p><h2 class="h2" data-i18n="events_h">Flagship Events</h2></div>
+    <p class="mono text-xs tracking-[.25em] t-muted">DRAG · SWIPE · CLICK A CARD</p>
+  </div>
+  <div id="cf" class="cf" role="region" aria-roledescription="carousel" aria-label="Flagship events"><div id="cf-stage" class="cf-stage"></div></div>
+  <div class="flex items-center justify-center gap-5 mt-6 px-4">
+    <button id="cf-prev" class="btn-ghost !p-0 h-12 w-12 shrink-0" aria-label="Previous event"><i class="fas fa-arrow-left rtl-flip"></i></button>
+    <div id="cf-dots" class="flex flex-wrap justify-center items-center gap-2"></div>
+    <button id="cf-next" class="btn-ghost !p-0 h-12 w-12 shrink-0" aria-label="Next event"><i class="fas fa-arrow-right rtl-flip"></i></button>
+  </div>
+  <div class="max-w-xs mx-auto mt-5 h-[2px]" style="background:var(--line)"><i id="cf-bar" class="block h-full w-full origin-left" style="background:var(--accent);transform:scaleX(0)"></i></div>
+  <div class="flex flex-wrap justify-center gap-4 mt-10 px-4">
+    <button type="button" class="btn" data-cat="Technical">Technical Events</button>
+    <button type="button" class="btn-ghost" data-cat="Non-Technical">Non-Technical</button>
+  </div>
+</section>
+
+<section id="lab" class="veil-soft py-28 md:py-40 overflow-hidden">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="mb-14">
+      <p class="kicker mb-3">// 03</p>
+      <h2 class="h2" data-i18n="lab_h">Play with structures</h2>
+      <p class="t-muted mt-6 max-w-2xl reveal">Test a simply supported beam against the L/360 serviceability limit, then see how tall you can stack before everything comes down.</p>
+    </div>
+    <div class="grid lg:grid-cols-5 gap-8">
+      <div class="panel corners p-6 md:p-8 lg:col-span-3 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="hd text-3xl font-bold">Beam Lab</h3>
+          <span id="beam-status" class="mono text-xs px-3 py-1 border">SAFE</span>
+        </div>
+        <svg id="beam-svg" viewBox="0 0 600 230" class="w-full" dir="ltr">
+          <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--line)" stroke-width="2"/></pattern></defs>
+          <rect x="30" y="150" width="540" height="14" fill="url(#hatch)"/>
+          <polygon points="70,100 52,150 88,150" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="530" cy="112" r="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <polygon points="530,122 512,150 548,150" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="70" y1="100" x2="530" y2="100" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
+          <path id="beam-path" d="M70 100 Q300 100 530 100" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round"/>
+          <g id="load-g">
+            <line x1="300" y1="26" x2="300" y2="82" stroke="var(--accent2)" stroke-width="3"/>
+            <polygon points="290,78 310,78 300,94" fill="var(--accent2)"/>
+            <text id="load-txt" x="314" y="42" fill="var(--accent2)" font-size="13" font-family="JetBrains Mono">40 kN</text>
+          </g>
+          <line x1="70" y1="190" x2="530" y2="190" stroke="var(--muted)" stroke-width="1"/>
+          <line x1="70" y1="184" x2="70" y2="196" stroke="var(--muted)"/>
+          <line x1="530" y1="184" x2="530" y2="196" stroke="var(--muted)"/>
+          <text id="span-txt" x="300" y="214" text-anchor="middle" fill="var(--muted)" font-size="13" font-family="JetBrains Mono">L = 6 m</text>
+        </svg>
+        <div class="grid sm:grid-cols-3 gap-5 mt-4">
+          <div><label for="load" class="mono text-[10px] tracking-[.2em] t-muted block mb-2">LOAD P · <span id="load-val" class="t-accent">40</span> kN</label><input id="load" type="range" min="5" max="200" value="40"></div>
+          <div><label for="span" class="mono text-[10px] tracking-[.2em] t-muted block mb-2">SPAN L · <span id="span-val" class="t-accent">6</span> m</label><input id="span" type="range" min="2" max="12" step=".5" value="6"></div>
+          <div><label for="mat" class="mono text-[10px] tracking-[.2em] t-muted block mb-2">MATERIAL</label>
+            <select id="mat"><option value="steel">Structural steel</option><option value="concrete">Reinforced concrete</option><option value="timber">Timber</option></select></div>
+        </div>
+        <div class="grid grid-cols-3 gap-4 mt-6 text-center">
+          <div class="border bd-line py-3"><div id="r-def" class="hd text-3xl font-bold">0</div><div class="mono text-[10px] tracking-widest t-muted">DEFLECTION mm</div></div>
+          <div class="border bd-line py-3"><div id="r-allow" class="hd text-3xl font-bold">0</div><div class="mono text-[10px] tracking-widest t-muted">LIMIT L/360 mm</div></div>
+          <div class="border bd-line py-3"><div id="r-ratio" class="hd text-3xl font-bold">0%</div><div class="mono text-[10px] tracking-widest t-muted">UTILISATION</div></div>
+        </div>
+      </div>
+      <div class="panel corners p-6 md:p-8 lg:col-span-2 reveal">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="hd text-3xl font-bold">Stack Challenge</h3>
+          <div class="mono text-xs t-muted">FLOORS <span id="stack-score" class="t-accent text-base">0</span> · BEST <span id="stack-best" class="t-accent text-base">0</span> · COMBO <span id="stack-combo" class="t-accent text-base">0</span></div>
+        </div>
+        <canvas id="stack" width="360" height="520" tabindex="0" class="w-full border bd-line" style="max-width:360px;display:block;margin:auto;box-shadow:0 0 60px -20px var(--accent)" aria-label="Stack game"></canvas>
+        <p class="mono text-[11px] t-muted text-center mt-4 tracking-wider">TAP · CLICK · SPACE TO DROP · LAND PERFECT FOR COMBOS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-marquee">
+  <div class="mq hd text-3xl font-extrabold tracking-widest" id="mq1">
+    <span class="px-8 py-3 whitespace-nowrap">HARD HATS REQUIRED <i class="fas fa-helmet-safety t-accent mx-4"></i> BUILD · TEST · WIN <i class="fas fa-helmet-safety t-accent mx-4"></i> SOUDHA’26 <i class="fas fa-helmet-safety t-accent mx-4"></i> CRAFTING YOUR VISION <i class="fas fa-helmet-safety t-accent mx-4"></i></span>
+    <span class="px-8 py-3 whitespace-nowrap" aria-hidden="true">HARD HATS REQUIRED <i class="fas fa-helmet-safety t-accent mx-4"></i> BUILD · TEST · WIN <i class="fas fa-helmet-safety t-accent mx-4"></i> SOUDHA’26 <i class="fas fa-helmet-safety t-accent mx-4"></i> CRAFTING YOUR VISION <i class="fas fa-helmet-safety t-accent mx-4"></i></span>
+  </div>
+</div>
+
+<section id="workshops" class="veil py-28 md:py-40">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="mb-14"><p class="kicker mb-3">// 04</p><h2 class="h2" data-i18n="workshops_h">Workshops</h2></div>
+    <div id="ws" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+</section>
+
+<section id="ambassador" class="veil py-20 md:py-28">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="panel corners p-8 md:p-14 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 reveal">
+        <p class="kicker mb-4">// CAMPUS PROGRAMME</p>
+        <h2 class="h2 mb-6">Be a Campus Ambassador</h2>
+        <p class="text-lg md:text-xl leading-relaxed mb-4">Grab your opportunity to lead your college to a promising future as the <b class="t-accent">Campus Ambassador</b> for SOUDHA in your college.</p>
+        <p class="t-muted leading-relaxed">Mobilise your peers for SOUDHA’26, act as an active link between us, and earn a certification with deserving rewards.</p>
+        <div class="flex flex-wrap gap-4 mt-8"><a id="amb-apply" href="#contact" target="_blank" rel="noopener" class="btn" data-cursor="APPLY"><i class="fab fa-whatsapp"></i> Apply on WhatsApp</a></div>
+      </div>
+      <div class="lg:col-span-4 text-center reveal" data-d=".15">
+        <div class="floaty"><i class="fas fa-bullhorn text-[7rem] md:text-[9rem] t-accent" aria-hidden="true"></i></div>
+        <div class="flex flex-wrap justify-center gap-3 mt-8"><span class="chip">Lead</span><span class="chip">Mobilise</span><span class="chip">Earn</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="veil py-28 md:py-40">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="mb-14"><p class="kicker mb-3">// 05</p><h2 class="h2" data-i18n="gallery_h">Gallery</h2></div>
+    <div id="gallery-scroll" class="gal" tabindex="0" aria-label="Photo gallery"></div>
+    <div class="flex items-center justify-between mt-5">
+      <span class="mono text-[11px] tracking-[.25em] t-muted">SCROLL OR DRAG</span>
+      <div class="flex gap-3">
+        <button id="gal-prev" class="btn-ghost !p-0 h-11 w-11" aria-label="Previous photos"><i class="fas fa-arrow-left rtl-flip"></i></button>
+        <button id="gal-next" class="btn-ghost !p-0 h-11 w-11" aria-label="Next photos"><i class="fas fa-arrow-right rtl-flip"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="veil py-28 md:py-40">
+  <div class="max-w-3xl mx-auto px-4 lg:px-8">
+    <div class="mb-12 center text-center"><p class="kicker mb-3">// 07</p><h2 class="h2" data-i18n="faq_h">FAQ</h2></div>
+    <div id="faq-list" class="space-y-4"></div>
+  </div>
+</section>
+
+<section id="contact" class="veil py-28 md:py-40">
+  <div class="max-w-[1500px] mx-auto px-4 lg:px-8">
+    <div class="mb-14"><p class="kicker mb-3">// 08</p><h2 class="h2" data-i18n="contact_h">Contact Us</h2></div>
+    <div class="grid lg:grid-cols-2 gap-8">
+      <div class="panel corners overflow-hidden min-h-[340px] reveal">
+        <iframe title="Map" class="w-full h-full min-h-[340px]" src="https://www.google.com/maps?q=Department+of+Civil+Engineering,+JNTUK&hl=en&z=17&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="panel corners p-8 reveal">
+        <div class="mb-7 space-y-4 text-sm">
+          <div><div class="mono text-[10px] tracking-[.25em] t-accent mb-1">CONVENER</div><p class="font-medium">Dr. K. Padma Kumari</p><p class="t-muted">Head of Department</p></div>
+          <div><div class="mono text-[10px] tracking-[.25em] t-accent mb-1">FACULTY CO-ORDINATORS</div><p class="font-medium">Smt. G. Surya Rama</p><p class="font-medium">Dr. P. Mynar Babu</p></div>
+        </div>
+        <h3 class="hd text-3xl font-bold t-accent mb-5">Student Co-ordinators</h3>
+        <ul id="contact-list" class="space-y-4"></ul>
+        <div class="mt-7 border bd-line p-5" style="background:var(--panel)">
+          <div class="mono text-[10px] tracking-[.25em] t-accent mb-2">ACCOMMODATION &amp; CAMPUS AMBASSADOR</div>
+          <p class="hd text-3xl font-bold leading-none">Sisirsh</p>
+          <div class="flex flex-wrap gap-3 mt-4"><a href="tel:+917702721192" class="btn !py-2.5 !px-5 text-sm"><i class="fas fa-phone"></i> +91 7702 721 192</a><a href="https://wa.me/917702721192" target="_blank" rel="noopener" class="btn-ghost !py-2.5 !px-5 text-sm"><i class="fab fa-whatsapp"></i> WhatsApp</a></div>
+        </div>
+        <div class="mt-8 pt-6 border-t bd-line">
+          <a href="https://www.instagram.com/soudhajntuk?jplx=MW56YzExNWtueWxtNQ==" target="_blank" rel="noopener" class="flex items-center gap-3 mb-3"><i class="fab fa-instagram text-2xl t-accent"></i>soudhajntuk</a>
+          <a href="mailto:soudha2K27@gmail.com" class="flex items-center gap-3"><i class="fas fa-envelope text-2xl t-accent"></i>soudha2K27@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot veil">
+  <div class="foot-tape" aria-hidden="true"></div>
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="foot-in">
+    <div class="foot-word hd font-black" dir="ltr" aria-hidden="true">SOUDHA’26</div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-logo"><svg viewBox="0 0 64 64" class="h-12 w-12" fill="none" stroke="var(--accent)" stroke-width="3"><path d="M10 44a24 24 0 1 1 44 0" stroke-linecap="round"/><path d="M18 50V30h6v20M27 50V22h6v28M36 50V32h6v18M45 50V38h5v12" stroke-width="2.5"/><path d="M8 52h48" stroke-linecap="round"/></svg><div><div class="hd text-3xl font-extrabold leading-none">SOUDHA’26</div><div class="mono text-[10px] tracking-[.3em] t-accent mt-1">22–23 DEC 2026</div></div></div>
+        <p class="t-muted text-sm mt-4 leading-relaxed">Department of Civil Engineering, JNTU Kakinada. Two days to build, test and compete.</p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">EXPLORE</div>
+        <a href="index.html#events">Events</a><a href="index.html#workshops">Workshops</a><a href="index.html#ambassador">Campus Ambassador</a><a href="index.html#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">JOIN</div>
+        <a href="register.html">Register</a><a href="ticket.html">My ID card</a><a href="tel:+917702721192">Accommodation: +91 7702 721 192</a>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h">FOLLOW</div>
+        <div class="foot-soc"><a href="https://www.instagram.com/soudhajntuk?jplx=MW56YzExNWtueWxtNQ==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="mailto:soudha2K27@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
+        <button id="to-top" class="btn-ghost mt-5" data-cursor="UP"><i class="fas fa-arrow-up"></i> Top</button>
+      </div>
+    </div>
+    <div class="foot-bot">&copy; 2026 SOUDHA’26 · Department of Civil Engineering, JNTU Kakinada</div>
+  </div>
+</footer>
+
+<div id="modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/75 p-4 overflow-y-auto">
+  <div class="pop panel corners w-full max-w-lg overflow-hidden my-auto" style="background:var(--bg2)">
+    <div class="flex items-center justify-between px-6 py-4 border-b bd-line">
+      <div><div class="mono text-[10px] tracking-[.3em] t-accent">SOUDHA’26</div><h3 id="modal-title" class="hd text-3xl font-bold">Registration</h3></div>
+      <button id="modal-close" class="text-xl t-muted" aria-label="Close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="p-6 space-y-5">
+      <div class="flex items-center justify-between border bd-line p-4" style="background:var(--panel)">
+        <div><div class="hd text-2xl font-bold">Basic Registration</div><p class="text-xs t-muted">Events, workshops and your fest ID card</p></div>
+        <div class="hd text-4xl font-extrabold t-accent">₹100</div>
+      </div>
+      <div>
+        <div class="mono text-[10px] tracking-[.25em] t-muted">OPTIONAL ADD-ONS</div>
+        <label class="tg"><span>Accommodation <b class="t-accent">+ ₹200</b></span><input type="checkbox" id="r-stay"><i></i></label>
+        <div class="mono text-[10px] tracking-[.2em] t-muted mt-4 mb-2">FOOD</div>
+        <div class="grid grid-cols-3 gap-2">
+          <label class="fchip"><input type="radio" name="food" value="0" checked><span>None<small>₹0</small></span></label>
+          <label class="fchip"><input type="radio" name="food" value="250"><span>1 day<small>₹250</small></span></label>
+          <label class="fchip"><input type="radio" name="food" value="450"><span>2 days<small>₹450</small></span></label>
+        </div>
+      </div>
+      <div class="flex items-end justify-between border-t bd-line pt-4">
+        <div><div class="mono text-[10px] tracking-[.25em] t-muted">TOTAL</div><div id="r-summary" class="text-xs t-muted mt-1"></div></div>
+        <div id="r-total" class="hd text-5xl font-extrabold t-accent">₹100</div>
+      </div>
+      <ul class="space-y-2 text-sm">
+        <li><i class="fas fa-check t-accent me-2"></i>An ID card for fest entry is provided to students who pay the basic registration fee.</li>
+        <li><i class="fas fa-check t-accent me-2"></i>Accommodation and food slots are confirmed along with the basic fee.</li>
+        <li><i class="fas fa-check t-accent me-2"></i>Event entry fees are added on the registration page.</li>
+        <li><i class="fas fa-check t-accent me-2"></i>Spot registrations are accepted.</li>
+      </ul>
+      <div class="grid sm:grid-cols-2 gap-3">
+        <a id="r-proceed" href="register.html" class="btn">Proceed to register</a>
+        <a id="r-call" class="btn-ghost">Call to confirm</a>
+      </div>
+      <p class="text-xs t-muted">Already registered? <a href="ticket.html" class="t-accent underline">Find my ID card</a></p>
+      <p class="text-xs t-muted">Queries? Contact <b id="r-name"></b> at <a id="r-phone" class="t-accent font-bold"></a>.</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/city.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

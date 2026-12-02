@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="amber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Your Soudha’26 ID card.">
+<title>My ID Card | SOUDHA’26</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/soudha.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="ticket" data-root="">
+<main id="main" class="page">
+<div class="wrap">
+<div id="find" class="hidden max-w-xl mx-auto"><p class="kicker mb-4">// FIND MY ID</p><h1 class="hd font-black title">Your ID card</h1><p class="t-muted text-lg max-w-2xl mt-5">Enter your registration number and the phone number you registered with.</p>
+<div class="panel corners p-7 space-y-4 mt-8"><div><label class="lbl" for="l-id">REGISTRATION NUMBER</label><input id="l-id" class="field mono uppercase" placeholder="SDH26-0001ABC"></div>
+<div><label class="lbl" for="l-ph">PHONE</label><input id="l-ph" class="field" inputmode="tel" placeholder="10-digit number"></div>
+<p id="l-err" class="hidden err text-sm"></p><button id="l-go" class="btn w-full" type="button">Open my ID card</button></div>
+<p class="text-center text-sm t-muted mt-6">New here? <a href="register.html" class="t-accent underline">Register now</a></p></div>
+<div id="view" class="hidden">
+<div class="text-center mb-10"><p class="kicker mb-3">// YOUR SOUDHA ID</p><h1 id="v-title" class="hd font-black text-5xl md:text-8xl leading-none"></h1><p id="v-sub" class="t-muted mt-4 max-w-2xl mx-auto"></p><div id="v-note" class="hidden border p-4 mt-5 max-w-2xl mx-auto" role="alert"></div></div>
+<div class="idc"><div class="bar"></div><div class="stamp" id="c-stamp"></div><div class="in">
+<div class="flex items-center gap-[2cqw]"><svg viewBox="0 0 64 64" style="width:6cqw;height:6cqw" fill="none" stroke="var(--accent)" stroke-width="3"><path d="M10 44a24 24 0 1 1 44 0" stroke-linecap="round"/><path d="M18 50V30h6v20M27 50V22h6v28M36 50V32h6v18M45 50V38h5v12" stroke-width="2.5"/><path d="M8 52h48" stroke-linecap="round"/></svg><div><div class="hd font-extrabold" style="font-size:5.4cqw;line-height:1;letter-spacing:.08em">SOUDHA’26</div><div class="mono" style="font-size:1.6cqw;letter-spacing:.3em;color:var(--accent)">JNTUK CIVIL · 22–23 DEC 2026</div></div></div>
+<div class="flex gap-[3cqw] items-end justify-between"><div class="min-w-0 flex-1"><div class="mono" style="font-size:1.5cqw;letter-spacing:.25em;color:#a9a79f">PARTICIPANT</div><div id="c-name" class="hd font-black truncate" style="font-size:6.6cqw;line-height:1.1"></div><div id="c-college" class="truncate" style="font-size:2.1cqw;color:#c9c6bd"></div>
+<div class="mono mt-[1.6cqw]" style="font-size:1.5cqw;letter-spacing:.25em;color:#a9a79f">REGISTRATION NO.</div><div id="c-id" class="mono font-bold" style="font-size:4.2cqw;color:var(--accent)"></div><div id="c-ev" class="flex flex-wrap gap-[.8cqw] mt-[1.4cqw]"></div></div>
+<div class="text-center shrink-0"><div id="c-qr" class="qr" style="background:#fff;padding:1.2cqw;width:20cqw;height:20cqw"></div><div class="mono mt-[.8cqw]" style="font-size:1.3cqw;letter-spacing:.2em;color:#a9a79f">SHOW AT GATE</div></div></div></div></div>
+<div class="flex flex-wrap justify-center gap-4 mt-8"><button id="dl" class="btn" type="button"><i class="fas fa-download"></i> Download ID card</button><button id="pr" class="btn-ghost" type="button"><i class="fas fa-print"></i> Print / Save PDF</button><button id="cp" class="btn-ghost" type="button"><i class="fas fa-link"></i> Copy my ID link</button></div>
+<div id="paybox" class="hidden panel corners p-7 mt-12 max-w-2xl mx-auto"></div>
+<div class="grid md:grid-cols-2 gap-6 mt-12 max-w-4xl mx-auto">
+<div class="panel corners p-7"><div class="mono text-[10px] tracking-[.3em] t-accent mb-4">REGISTRATION SUMMARY</div><div id="sum" class="space-y-2 text-sm"></div></div>
+<div class="panel corners p-7"><div class="mono text-[10px] tracking-[.3em] t-accent mb-4">WHAT NEXT</div><ol class="space-y-3 text-sm t-muted"><li><b class="t-accent mono">1</b> &nbsp;Keep your registration number safe.</li><li><b class="t-accent mono">2</b> &nbsp;The organisers verify your UTR and the stamp changes to CONFIRMED.</li><li><b class="t-accent mono">3</b> &nbsp;Bring this ID card and your college ID on 22 December.</li></ol><a id="wa" target="_blank" rel="noopener" class="btn-ghost w-full mt-5 !py-2.5 text-xs"><i class="fab fa-whatsapp"></i> Ask the helpdesk</a></div></div>
+<div id="evlinks" class="max-w-4xl mx-auto mt-10 flex flex-wrap gap-3 justify-center"></div></div>
+<div id="bad" class="hidden text-center py-20"><i class="fas fa-triangle-exclamation text-4xl t-accent mb-4"></i><h2 class="hd text-4xl font-bold mb-2">ID card not available</h2><p id="bad-msg" class="t-muted mb-6"></p><a href="ticket.html?find=1" class="btn">Find my ID card</a></div>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/common.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ticket.js"></script>
+</body>
+</html>

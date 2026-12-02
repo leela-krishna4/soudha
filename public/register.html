@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="amber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Register for Soudha’26 and get your ID card.">
+<title>Register | SOUDHA’26</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/soudha.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="register" data-root="">
+<main id="main" class="page">
+<div class="wrap"><p class="kicker mb-4">// REGISTRATION · SOUDHA’26</p><h1 class="hd font-black title">Register</h1><p class="t-muted text-lg max-w-2xl mt-5">Pick your events, pay by UPI and get your Soudha ID card with a unique registration number. Your choices are saved on this device.</p>
+<div id="stepper" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10"><button type="button" class="step" data-s="s1"><span class="sn mono text-[11px] tracking-[.25em]">STEP 01</span><b class="hd text-2xl">Soudha Pass</b></button><button type="button" class="step" data-s="s2"><span class="sn mono text-[11px] tracking-[.25em]">STEP 02</span><b class="hd text-2xl">Pick Events</b></button><button type="button" class="step" data-s="s3"><span class="sn mono text-[11px] tracking-[.25em]">STEP 03</span><b class="hd text-2xl">Food &amp; Stay</b></button><button type="button" class="step" data-s="s4"><span class="sn mono text-[11px] tracking-[.25em]">STEP 04</span><b class="hd text-2xl">Your Details</b></button></div>
+<div class="grid lg:grid-cols-12 gap-8 mt-12">
+<div class="lg:col-span-8 space-y-20 min-w-0">
+<section id="s1" class="scroll-mt-28"><div class="mb-6 reveal"><p class="kicker mb-2">// 01</p><h2 class="hd font-extrabold text-5xl">Soudha Pass</h2></div><div class="panel corners p-8 flex flex-wrap items-center gap-8 reveal"><div id="pass-fee" class="hd text-[6rem] font-black t-accent leading-none">₹100</div><div class="flex-1 min-w-[220px]"><div class="mono text-[10px] tracking-[.3em] t-accent mb-2">BASIC REGISTRATION</div><p class="t-muted">Required for everyone. Includes your fest ID card and certificates. Event entry fees are added when you pick events.</p></div></div></section><section id="s2" class="scroll-mt-28"><div class="mb-6 reveal"><p class="kicker mb-2">// 02</p><h2 class="hd font-extrabold text-5xl">Pick your events</h2></div><p class="t-muted mb-5 text-sm"><span id="pick-count" class="t-accent hd text-2xl font-extrabold">0</span> selected. Tap a card to select it.</p><div id="tabs" class="flex flex-wrap gap-2 mb-6"></div><div id="picks" class="grid md:grid-cols-2 gap-5"></div></section><section id="s3" class="scroll-mt-28"><div class="mb-6 reveal"><p class="kicker mb-2">// 03</p><h2 class="hd font-extrabold text-5xl">Food &amp; stay</h2></div><label class="tg panel !p-6 mb-6"><span><b class="hd text-3xl">Accommodation</b><br><span class="t-muted text-sm">Limited slots. <b id="stay-fee" class="t-accent">₹200</b></span></span><input type="checkbox" id="stay"><i></i></label>
+<div class="lbl">FOOD</div><div class="grid sm:grid-cols-3 gap-4"><label class="fchip"><input type="radio" name="food" value="0" checked><span class="!p-5"><b class="hd text-2xl">No food</b><small>I will manage on my own</small><div class="hd text-3xl mt-3">₹0</div></span></label><label class="fchip"><input type="radio" name="food" value="1"><span class="!p-5"><b class="hd text-2xl">1 day</b><small>Meals for one fest day</small><div id="food1-fee" class="hd text-3xl mt-3">₹0</div></span></label><label class="fchip"><input type="radio" name="food" value="2"><span class="!p-5"><b class="hd text-2xl">2 days</b><small>Meals for both days</small><div id="food2-fee" class="hd text-3xl mt-3">₹0</div></span></label></div>
+<div id="dayPick" class="hidden mt-4 flex items-center gap-3 flex-wrap"><span class="mono text-xs t-muted tracking-widest">WHICH DAY?</span><button type="button" class="chip" data-day="1">Day 1 · 22 Dec</button><button type="button" class="chip" data-day="2">Day 2 · 23 Dec</button></div>
+<div class="panel p-5 flex flex-wrap items-center gap-4 mt-6"><i class="fas fa-headset t-accent text-2xl"></i><div class="flex-1 min-w-[180px] text-sm"><b>Need help with a slot?</b><div class="t-muted">Call <span id="help-name"></span></div></div><a id="help-call" class="btn-ghost !py-2.5 !px-5 text-sm"><i class="fas fa-phone"></i> Call</a></div></section><section id="s4" class="scroll-mt-28"><div class="mb-6 reveal"><p class="kicker mb-2">// 04</p><h2 class="hd font-extrabold text-5xl">Your details</h2></div><div class="grid sm:grid-cols-2 gap-4"><div><label for="f-name" class="lbl">FULL NAME *</label><input id="f-name" class="field" autocomplete="name" placeholder="As on your college ID" maxlength="80"></div><div><label for="f-phone" class="lbl">PHONE *</label><input id="f-phone" class="field" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" maxlength="14"></div><div><label for="f-email" class="lbl">EMAIL *</label><input id="f-email" class="field" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120"></div><div><label for="f-college" class="lbl">COLLEGE *</label><input id="f-college" class="field" autocomplete="organization" placeholder="Your college" maxlength="120"></div><div><label for="f-year" class="lbl">YEAR / BRANCH</label><input id="f-year" class="field" placeholder="e.g. 3rd year Civil" maxlength="20"></div><div><label for="f-roll" class="lbl">ROLL NUMBER</label><input id="f-roll" class="field" placeholder="Optional" maxlength="30"></div></div></section>
+</div>
+<aside class="lg:col-span-4"><div id="summary" class="lg:sticky lg:top-28 scroll-mt-28"><div class="panel corners p-7">
+<div class="flex items-center justify-between mb-2"><div class="mono text-[10px] tracking-[.3em] t-accent">YOUR REGISTRATION</div><button id="clear" type="button" class="mono text-[10px] tracking-widest t-muted">CLEAR</button></div>
+<ul id="sum-list" class="mb-4"></ul>
+<p id="sum-hint" class="text-sm t-muted border bd-line p-3 mb-4">Pick at least one event to continue.</p>
+<div class="flex items-end justify-between"><div class="mono text-[10px] tracking-[.3em] t-muted">TOTAL</div><div id="sum-total" class="hd text-6xl font-black t-accent leading-none">₹100</div></div>
+<div class="grid gap-3 mt-6"><button id="pay" class="btn" type="button"><i class="fas fa-bolt"></i> Pay <span id="pay-amt">₹100</span> with UPI</button><button id="copy" class="btn-ghost !py-2.5 text-xs" type="button"><i class="fas fa-copy"></i> Copy summary</button></div>
+<div id="have" class="hidden mt-6 pt-5 border-t bd-line"><div class="lbl">YOUR LAST REGISTRATION</div><a id="have-link" class="btn-ghost !py-2.5 !px-4 text-xs w-full"><span id="have-id"></span><i class="fas fa-id-card"></i></a></div>
+<p class="mt-4 text-xs t-muted text-center">Already registered? <a href="ticket.html?find=1" class="t-accent underline">Find my ID card</a></p>
+</div></div></aside>
+</div></div>
+</main>
+<div id="mbar" class="lg:hidden fixed bottom-0 inset-x-0 z-50 border-t bd-line px-4 py-3 flex items-center justify-between" style="background:var(--bg2)"><div><div class="mono text-[10px] tracking-[.25em] t-muted">TOTAL</div><div id="mtotal" class="hd text-3xl font-extrabold t-accent leading-none">₹100</div></div><button id="review" type="button" class="btn !py-3 !px-6 text-sm">Review <i class="fas fa-arrow-down"></i></button></div>
+<div id="paym" class="hidden fixed inset-0 z-[120] bg-black/80 overflow-y-auto p-4" data-lenis-prevent><div class="min-h-full flex items-center justify-center"><div class="pop panel corners w-full max-w-xl p-6 md:p-8 relative" style="background:var(--bg2)">
+<button id="pay-close" type="button" class="absolute top-4 end-4 text-xl t-muted" aria-label="Close"><i class="fas fa-xmark"></i></button>
+<div class="mono text-[10px] tracking-[.3em] t-accent mb-1" id="pay-kicker">PAYMENT</div><h3 class="hd text-4xl font-extrabold">Pay by UPI</h3>
+<div id="pay-demo" class="hidden text-xs border p-3 my-3 st-wait">UPI ID is not configured on the server. This is demo mode: do not send money.</div>
+<div id="pay-err" class="hidden text-sm border p-3 my-3 err"></div><div id="pay-body"></div></div></div></div>
+<script>document.body.classList.add('has-mbar')</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/common.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>
