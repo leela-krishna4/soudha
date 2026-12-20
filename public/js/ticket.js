@@ -54,15 +54,17 @@
     $('#c-ev').innerHTML = r.events.slice(0, 4).map(e => `<span class="mono" style="${chip}">${esc(e.name.toUpperCase())}</span>`).join('') + (r.events.length > 4 ? `<span class="mono" style="${chip}">+${r.events.length - 4}</span>` : '');
     if (!cur) Soudha.qr($('#c-qr'), r.id, 270, r.id);
     const food = r.food ? (r.food === 2 ? 'Both days' : D.days[r.foodDay - 1]) : 'No';
-    $('#sum').innerHTML = [['Status', s[0]], ...(due && reason ? [['Reason', reason]] : []), ['Name', r.name], ['Phone', r.phone], ['Email', r.email], ['College', r.college], ['Events', r.events.map(e => e.name).join(', ')], ['Stay', r.stay ? 'Yes' : 'No'], ['Food', food], ['Amount', inr(r.amount)], ['UTR', r.utr || '—']]
+    $('#sum').innerHTML = [['Status', s[0]], ...(due && reason ? [['Reason', reason]] : []), ['Name', r.name], ['Phone', r.phone], ['Email', r.email], ['College', r.college], ['Events', r.events.map(e => e.name + (e.lunch ? ' (with lunch)' : '')).join(', ')], ...Object.keys(r.teams || {}).map(k => ['Team · ' + ((find(k) || {}).name || k), r.teams[k].map(m => m.name).join(', ')]), ['Stay', r.stay ? r.stay + (r.stay > 1 ? ' people' : ' person') : 'No'], ['Food', r.food ? food + ' · ' + r.foodCount + (r.foodCount > 1 ? ' people' : ' person') : 'No'], ['Amount', inr(r.amount)], ['UTR', r.utr || '—']]
       .map(x => `<div class="flex justify-between gap-4 border-b bd-line pb-2"><span class="t-muted">${x[0]}</span><span class="text-end font-medium break-all">${esc(x[1])}</span></div>`).join('');
     $('#evlinks').innerHTML = r.events.filter(e => find(e.id)).map(e => `<a class="chip" href="${href(find(e.id))}">${esc(e.name)} <i class="fas fa-arrow-right ms-1"></i></a>`).join('');
     $('#wa').href = 'https://wa.me/91' + D.help.phone + '?text=' + encodeURIComponent('Hi, my Soudha’26 registration is ' + r.id + '.');
     payBox(d);
     cur = d; show('#view'); refresh();
     clearTimeout(timer);
-    timer = setTimeout(load, 15000);
+    if (r.status === 'AWAITING_PAYMENT' || r.status === 'PAYMENT_SUBMITTED') timer = setTimeout(poll, 30000);
   }
+
+  function poll() { if (document.hidden) { timer = setTimeout(poll, 30000); return; } load(); }
 
   async function load() {
     try {
