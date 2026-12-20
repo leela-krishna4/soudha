@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="amber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e1013">
+<meta name="description" content="Check-in desk.">
+<title>Check-in | SOUDHA’26</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="css/soudha.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="checkin" data-root="">
+<main id="main" class="page">
+<div class="wrap">
+<div id="login" class="max-w-md mx-auto mt-10 panel corners p-8"><p class="kicker mb-3">// VOLUNTEER ACCESS</p><h1 class="hd text-6xl font-black mb-2">Check-in</h1><p class="t-muted text-sm mb-6">Enter the desk password given to you by the organisers. You will go straight to your desk.</p><label class="lbl" for="pw">DESK PASSWORD</label><input id="pw" type="password" class="field mono" autocomplete="off" autocapitalize="characters"><p id="lerr" class="hidden err text-sm mt-3"></p><button id="lgo" class="btn w-full mt-5" type="button">Open my desk</button></div>
+<div id="app" class="hidden">
+<div class="flex flex-wrap items-end justify-between gap-4 mb-8"><div><p id="kind" class="kicker mb-3">// DESK</p><h1 id="dname" class="h2"></h1></div><div class="flex flex-wrap gap-3"><button id="rf" class="btn-ghost !py-2.5 !px-4 text-xs" type="button"><i class="fas fa-rotate"></i> Refresh</button><button id="out" class="btn-ghost !py-2.5 !px-4 text-xs" type="button">Sign out</button></div></div>
+<div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6"></div>
+<div id="dayrow" class="hidden flex items-center gap-3 flex-wrap mb-4"><span class="mono text-xs t-muted tracking-widest">DAY</span><button type="button" class="chip" data-day="1">Day 1 · 22 Dec</button><button type="button" class="chip" data-day="2">Day 2 · 23 Dec</button></div>
+<div class="grid md:grid-cols-3 gap-3 mb-3"><input id="srch" class="field md:col-span-2" placeholder="Search registration number, name, phone, college" aria-label="Search"><button id="scan" class="btn !py-3 text-sm" type="button"><i class="fas fa-qrcode"></i> Scan QR</button></div>
+<video id="cam" class="hidden w-full max-w-md mb-4 border bd-line" muted playsinline></video>
+<p id="msg" class="mb-4 hd text-2xl font-bold" role="status"></p>
+<div id="list" class="grid gap-3"></div>
+<p id="more" class="t-muted text-sm mt-4 hidden"></p>
+</div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/common.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/checkin.js"></script>
+</body>
+</html>
