@@ -7,7 +7,7 @@
   const LABEL = { AWAITING_PAYMENT: ['UNPAID', 'st-pay'], PAYMENT_SUBMITTED: ['TO VERIFY', 'st-wait'], VERIFIED: ['VERIFIED', 'st-ok'], REJECTED: ['REJECTED', 'st-bad'] };
   const when = d => d ? new Date(d).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
   const pill = s => `<span class="pill ${LABEL[s][1]}">${LABEL[s][0]}</span>`;
-  const names = r => r.events.map(e => e.name).join(', ');
+  const names = r => r.events.map(e => e.name + (e.lunch ? ' (lunch)' : '')).join(', ');
 
   function signOut() {
     stopScan(); closeDrawer();
@@ -22,7 +22,29 @@
     try { data = await call('/api/admin/list'); render(); }
     catch (e) { toast(e.message); }
   }
-  function start() { $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); load(); fx(); }
+
+  async function loadDesks() {
+    try {
+      const j = await call('/api/admin/desks');
+      $('#dk').innerHTML = j.desks.map(d => {
+        const f = d.id === 'food', s = d.stats;
+        const prog = f ? `D1 ${s.served[1]}/${s.expected[1]} · D2 ${s.served[2]}/${s.expected[2]}` : `${s.checked}/${s.expected} people`;
+        return `<tr><td class="font-semibold">${esc(d.name)}<div class="t-muted text-xs font-normal">${esc(d.kind)}</div></td><td class="mono">${d.pw ? esc(d.pw) : '<span class="t-muted">not set</span>'}</td><td class="text-xs whitespace-nowrap">${prog}</td><td class="whitespace-nowrap"><button class="sb" data-dk="gen" data-d="${esc(d.id)}">${d.pw ? 'New' : 'Generate'}</button><button class="sb" data-dk="set" data-d="${esc(d.id)}">Set</button>${d.pw ? `<button class="sb" data-dk="clear" data-d="${esc(d.id)}">Disable</button><button class="sb" data-dk="copy" data-d="${esc(d.id)}" data-pw="${esc(d.pw)}">Copy</button>` : ''}</td></tr>`;
+      }).join('');
+    } catch (e) { toast(e.message); }
+  }
+  async function deskAct(e) {
+    const b = e.target.closest('[data-dk]'); if (!b) return;
+    const id = b.dataset.d, a = b.dataset.dk;
+    try {
+      if (a === 'copy') { const nm = (all.find(x => x.id === id) || { name: 'Food counter' }).name; return navigator.clipboard ? navigator.clipboard.writeText('Soudha26 check-in: ' + location.origin + '/checkin.html\nDesk: ' + nm + '\nPassword: ' + b.dataset.pw).then(() => toast('Copied'), () => toast('Copy failed')) : toast('Copy is not available.'); }
+      if (a === 'gen') await call('/api/admin/desks', { id, generate: true });
+      if (a === 'clear') { if (!confirm('Disable this desk? Its volunteers will be signed out.')) return; await call('/api/admin/desks', { id, clear: true }); }
+      if (a === 'set') { const pw = prompt('New password for this desk (6 to 40 characters):'); if (pw === null) return; await call('/api/admin/desks', { id, pw }); }
+      toast('Desk updated'); loadDesks();
+    } catch (er) { toast(er.message); }
+  }
+  function start() { $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); load(); loadDesks(); fx(); }
 
   function visible() {
     const t = $('#srch').value.trim().toLowerCase(), ev = $('#ev-filter').value;
@@ -63,7 +85,7 @@
     const r = data.rows.find(x => x.id === openId);
     if (!r) return closeDrawer();
     $('#d-body').innerHTML = `<div class="mono text-xs tracking-widest t-accent">${esc(r.id)}</div><h3 class="hd text-4xl font-extrabold mb-3">${esc(r.name)}</h3>${pill(r.status)}
-      <div class="space-y-2 text-sm my-5">${[['College', r.college], ['Year / Branch', r.year || '—'], ['Roll', r.roll || '—'], ['Phone', r.phone], ['Email', r.email], ['Events', names(r)], ['Stay', r.stay ? 'Yes' : 'No'], ['Food', r.food ? (r.food === 2 ? 'Both days' : D.days[r.foodDay - 1]) : 'No'], ['Amount', inr(r.amount)], ['UTR', r.utr || '—'], ['Registered', when(r.createdAt)], ['Paid', when(r.paidAt)], ['Verified', when(r.verifiedAt)], ['Checked in', when(r.checkedInAt)], ['Note', r.note || '—']]
+      <div class="space-y-2 text-sm my-5">${[['College', r.college], ['Year / Branch', r.year || '—'], ['Roll', r.roll || '—'], ['Phone', r.phone], ['Email', r.email], ['Events', names(r)], ...Object.keys(r.teams || {}).map(k => ['Team · ' + ((find(k) || {}).name || k), r.teams[k].map(m => m.name + (m.phone ? ' ' + m.phone : '')).join(', ')]), ['Stay', r.stay ? r.stay + ' people' : 'No'], ['Food', r.food ? (r.food === 2 ? 'Both days' : D.days[r.foodDay - 1]) + ' · ' + r.foodCount + ' people' : 'No'], ['Amount', inr(r.amount)], ['UTR', r.utr || '—'], ['Registered', when(r.createdAt)], ['Paid', when(r.paidAt)], ['Verified', when(r.verifiedAt)], ['Checked in', when(r.checkedInAt)], ['Note', r.note || '—']]
         .map(x => `<div class="flex justify-between gap-4 border-b bd-line pb-2"><span class="t-muted">${x[0]}</span><span class="text-end break-all">${esc(x[1])}</span></div>`).join('')}</div>
       <div class="flex flex-wrap">${r.status !== 'VERIFIED' ? `<button class="sb" data-a="VERIFIED" data-id="${esc(r.id)}">Verify</button>` : ''}${r.status !== 'REJECTED' ? `<button class="sb" data-a="REJECTED" data-id="${esc(r.id)}">Reject</button>` : ''}${r.status !== 'AWAITING_PAYMENT' ? `<button class="sb" data-a="AWAITING_PAYMENT" data-id="${esc(r.id)}">Mark unpaid</button>` : ''}
       <a class="sb" href="${base}ticket.html?id=${encodeURIComponent(r.id)}&t=${encodeURIComponent(r.token)}" target="_blank" rel="noopener">ID card</a>
@@ -134,7 +156,9 @@
   $('#ev-filter').innerHTML = '<option value="">All events and workshops</option>' + all.map(e => `<option value="${e.id}">${esc(e.name)}</option>`).join('');
   $('#lgo').addEventListener('click', login);
   $('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-  $('#rf').addEventListener('click', load);
+  $('#rf').addEventListener('click', () => { load(); loadDesks(); });
+  $('#dk').addEventListener('click', deskAct);
+  $('#dk-all').addEventListener('click', async () => { try { await call('/api/admin/desks', { all: true }); toast('Passwords generated'); loadDesks(); } catch (e) { toast(e.message); } });
   $('#out').addEventListener('click', async () => { try { await api('/api/admin/logout', {}, auth()); } catch (e) {} signOut(); });
   $('#srch').addEventListener('input', () => data && render());
   $('#ev-filter').addEventListener('change', () => data && render());
@@ -156,6 +180,6 @@
     a.href = url; a.download = 'soudha26-' + (ev || 'all') + '.csv'; a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-  setInterval(() => { if (key && !document.hidden) load(); }, 30000);
+  setInterval(() => { if (key && !document.hidden) { load(); loadDesks(); } }, 60000);
   if (key) start();
 })();
